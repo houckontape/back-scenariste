@@ -1,0 +1,21 @@
+{
+  "name": "node-microservices-mvc-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "API Node.js en microservices avec MVC, MySQL, Redis et authentification JWT.",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "npm -ws run build",
+    "start": "npm -ws -w services/api-gateway run start",
+    "start:dev": "npm -ws run dev",
+    "dev": "concurrently \"npm -w packages/shared run dev\" \"npm -w services/auth run dev\" \"npm -w services/api-gateway run dev\"",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "eslint": "^9.11.1"
+  }
+}
